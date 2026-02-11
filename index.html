@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автомобили Будущего</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Futura', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #2d2d2d 100%);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Неоновые линии дороги */
+        .road-lines {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: repeating-linear-gradient(
+                90deg,
+                #00ffff 0px,
+                #00ffff 50px,
+                transparent 50px,
+                transparent 100px
+            );
+            animation: road-move 2s linear infinite;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        @keyframes road-move {
+            from { transform: translateX(0); }
+            to { transform: translateX(100px); }
+        }
+
+        /* Хедер */
+        header {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(45, 45, 45, 0.9));
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #00ffff;
+        }
+
+        .car-title {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s linear infinite;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        @keyframes gradient-shift {
+            to { background-position: 200% center; }
+        }
+
+        .future-subtitle {
+            color: #00ffff;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Навигация */
+        nav {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #00ffff;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-menu a:hover {
+            border-color: #00ffff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Карточки автомобилей */
+        .cars-showcase {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            color: #00ffff;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .car-card {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.05), rgba(255, 0, 255, 0.05));
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s;
+            position: relative;
+        }
+
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff);
+            border-radius: 20px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.5s;
+            animation: rotate-border 3s linear infinite;
+        }
+
+        @keyframes rotate-border {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .car-card:hover::before {
+            opacity: 1;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
+        }
+
+        .car-image {
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .car-info {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .car-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ffff;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .spec-item {
+            padding: 0.5rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .spec-label {
+            color: #ff00ff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .spec-value {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Технологии */
+        .tech-features {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: #00ffff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            color: #00ffff;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .feature-description {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Интерактивный дисплей */
+        .dashboard {
+            background: #000;
+            border: 2px solid #00ffff;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .speedometer {
+            width: 200px;
+            height: 200px;
+            border: 10px solid #00ffff;
+            border-radius: 50%;
+            margin: 2rem auto;
+            position: relative;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1), transparent);
+        }
+
+        .speed-needle {
+            position: absolute;
+            width: 4px;
+            height: 80px;
+            background: #ff00ff;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(0deg);
+            animation: speed-rotate 4s ease-in-out infinite;
+        }
+
+        @keyframes speed-rotate {
+            0%, 100% { transform: translateX(-50%) rotate(-90deg); }
+            50% { transform: translateX(-50%) rotate(90deg); }
+        }
+
+        .speed-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        /* Будущие концепты */
+        .concept-section {
+            margin: 4rem 0;
+        }
+
+        .concept-carousel {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .concept-card {
+            min-width: 300px;
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.1), rgba(0, 255, 255, 0.1));
+            border-radius: 20px;
+            padding: 2rem;
+            scroll-snap-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .concept-year {
+            font-size: 2rem;
+            color: #ff00ff;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .concept-name {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .concept-description {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Плавающая машина */
+        .floating-car {
+            position: fixed;
+            font-size: 3rem;
+            bottom: 100px;
+            right: -100px;
+            animation: drive-across 10s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes drive-across {
+            from {
+                right: -100px;
+            }
+            to {
+                right: 110%;
+            }
+        }
+
+        /* Кнопка */
+        .future-button {
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+            border: none;
+            color: #000;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            margin: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .future-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .future-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .future-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ===== ФУТЕР ДЛЯ AKBAR ===== */
+.school-footer {
+    background: linear-gradient(135deg, #000000, #0f2027, #203a43);
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid #00ffff;
+}
+
+.school-footer::before {
+    content: "🚗";
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.08;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: carRotate 20s linear infinite;
+}
+
+@keyframes carRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.footer-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1.5s ease;
+}
+
+.footer-title {
+    font-size: 34px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.footer-text {
+    font-size: 18px;
+    color: #cccccc;
+    line-height: 1.7;
+}
+
+    </style>
+</head>
+<body>
+    <div class="road-lines"></div>
+    <div class="floating-car">🚗</div>
+
+    <header>
+        <h1 class="car-title">Автомобили Будущего</h1>
+        <p class="future-subtitle">Электрификация. Автопилот. Инновации</p>
+    </header>
+
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="#electric">⚡ Электро</a></li>
+            <li><a href="#autonomous">🤖 Автопилот</a></li>
+            <li><a href="#flying">✈️ Летающие</a></li>
+            <li><a href="#concepts">🚀 Концепты</a></li>
+            <li><a href="#tech">🔧 Технологии</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="electric" class="cars-showcase">
+            <h2 class="section-title">Электромобили</h2>
+            <div class="cars-grid">
+                <div class="car-card">
+                    <div class="car-image">⚡</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Tesla Model S</h3>
+                        <div class="car-specs">
+                            <div class="spec-item">
+                                <div class="spec-label">Запас хода</div>
+                                <div class="spec-value">650 км</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">0-100 км/ч</div>
+                                <div class="spec-value">2.1 сек</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Мощность</div>
+                                <div class="spec-value">1020 лс</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Зарядка</div>
+                                <div class="spec-value">15 мин</div>
+                            </div>
+                        </div>
+                        <button class="future-button">Подробнее</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <div class="car-image">🔋</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Rivian R1T</h3>
+                        <div class="car-specs">
+                            <div class="spec-item">
+                                <div class="spec-label">Запас хода</div>
+                                <div class="spec-value">640 км</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">0-100 км/ч</div>
+                                <div class="spec-value">3.0 сек</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Мощность</div>
+                                <div class="spec-value">835 лс</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Грузоподъемность</div>
+                                <div class="spec-value">800 кг</div>
+                            </div>
+                        </div>
+                        <button class="future-button">Подробнее</button>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <div class="car-image">🏎️</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Porsche Taycan</h3>
+                        <div class="car-specs">
+                            <div class="spec-item">
+                                <div class="spec-label">Запас хода</div>
+                                <div class="spec-value">450 км</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">0-100 км/ч</div>
+                                <div class="spec-value">2.8 сек</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Мощность</div>
+                                <div class="spec-value">761 лс</div>
+                            </div>
+                            <div class="spec-item">
+                                <div class="spec-label">Макс. скорость</div>
+                                <div class="spec-value">260 км/ч</div>
+                            </div>
+                        </div>
+                        <button class="future-button">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard">
+            <h2 style="text-align: center; color: #00ffff; margin-bottom: 2rem;">ИНТЕРАКТИВНАЯ ПАНЕЛЬ</h2>
+            <div class="speedometer">
+                <div class="speed-needle"></div>
+                <div class="speed-value">0</div>
+            </div>
+            <div style="text-align: center;">
+                <p style="color: #ff00ff; font-size: 1.2rem;">Скорость: <span id="speedDisplay">0</span> км/ч</p>
+                <p style="color: #00ffff; margin-top: 1rem;">Заряд батареи: 85%</p>
+                <p style="color: #00ffff;">Режим: Автопилот АКТИВЕН</p>
+            </div>
+        </div>
+
+        <section id="tech" class="tech-features">
+            <h2 class="section-title">Технологии Будущего</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🧠</span>
+                    <h3 class="feature-title">ИИ-ассистент</h3>
+                    <p class="feature-description">Нейронная сеть обучается на ваших предпочтениях и предугадывает действия</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🔋</span>
+                    <h3 class="feature-title">Твердотельные батареи</h3>
+                    <p class="feature-description">Увеличенный запас хода до 1000 км и зарядка за 5 минут</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🌐</span>
+                    <h3 class="feature-title">V2X связь</h3>
+                    <p class="feature-description">Обмен данными с другими автомобилями и инфраструктурой</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🛡️</span>
+                    <h3 class="feature-title">Квантовая защита</h3>
+                    <p class="feature-description">Невозможность взлома систем управления автомобилем</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="concepts" class="concept-section">
+            <h2 class="section-title">Концепты Будущего</h2>
+            <div class="concept-carousel">
+                <div class="concept-card">
+                    <div class="concept-year">2025</div>
+                    <div class="concept-name">Mercedes VISION AVTR</div>
+                    <div class="concept-description">Биометрическое управление, нейроинтерфейс, полностью перерабатываемые материалы</div>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-year">2027</div>
+                    <div class="concept-name">Apple Car</div>
+                    <div class="concept-description">Полная интеграция с экосистемой Apple, уровень автономии 5</div>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-year">2030</div>
+                    <div class="concept-name">Sony Vision-S</div>
+                    <div class="concept-description">Развлекательная система на базе PlayStation, полное погружение в VR</div>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-year">2035</div>
+                    <div class="concept-name">Toyota e-Palette</div>
+                    <div class="concept-description">Модульная платформа, трансформирующаяся под любые нужды</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Анимация спидометра
+        let speed = 0;
+        let speedDirection = 1;
+        
+        function updateSpeed() {
+            speed += speedDirection * 5;
+            if (speed >= 250 || speed <= 0) {
+                speedDirection *= -1;
+            }
+            
+            document.getElementById('speedDisplay').textContent = speed;
+            document.querySelector('.speed-value').textContent = speed;
+            
+            const needle = document.querySelector('.speed-needle');
+            const rotation = -90 + (speed / 250) * 180;
+            needle.style.transform = `translateX(-50%) rotate(${rotation}deg)`;
+        }
+        
+        setInterval(updateSpeed, 100);
+
+        // Добавляем больше плавающих машин
+        function createFloatingCar() {
+            const car = document.createElement('div');
+            car.className = 'floating-car';
+            car.textContent = ['🚗', '🚙', '🏎️', '🚓', '🚕'][Math.floor(Math.random() * 5)];
+            car.style.bottom = (80 + Math.random() * 150) + 'px';
+            car.style.animationDuration = (8 + Math.random() * 4) + 's';
+            car.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(car);
+            
+            setTimeout(() => {
+                car.remove();
+            }, 15000);
+        }
+        
+        setInterval(createFloatingCar, 3000);
+    </script>
+
+    <footer class="school-footer">
+    <div class="footer-content">
+        <div class="footer-title">Автомобили Будущего</div>
+        <div class="footer-text">
+            Проект по информатике<br>
+            Выполнил: <strong>Akbar</strong><br>
+            Ученик 8 «Б» класса школы №36
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
